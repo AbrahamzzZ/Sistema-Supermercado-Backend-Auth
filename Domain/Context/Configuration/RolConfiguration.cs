@@ -12,7 +12,7 @@ namespace Domain.Contexts.Configuration
             builder.HasKey(e => e.IdRol);
 
             builder.Property(e => e.IdRol).HasColumnName("ID_ROL");
-            builder.Property(e => e.FechaCreacion)
+            builder.Property(e => e.Fecha_Creacion)
                 .HasDefaultValueSql("(sysutcdatetime())")
                 .HasColumnType("datetime2")
                 .HasColumnName("FECHA_CREACION");

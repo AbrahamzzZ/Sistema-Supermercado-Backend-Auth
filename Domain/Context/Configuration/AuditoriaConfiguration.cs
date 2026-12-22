@@ -8,13 +8,13 @@ namespace Domain.Context.Configuration
     {
         public static EntityTypeBuilder<T> ConfigurarAuditoria<T>(this EntityTypeBuilder<T> builder) where T : EntidadAuditable
         {
-            builder.Property(e => e.IdUsuarioCreacion).HasColumnName("ID_USUARIO_CREACION");
-            builder.Property(e => e.FechaCreacion)
+            builder.Property(e => e.Usuario_Creacion).HasColumnName("ID_USUARIO_CREACION");
+            builder.Property(e => e.Fecha_Creacion)
                 .HasColumnName("FECHA_CREACION")
                 .HasColumnType("datetime2")
                 .HasDefaultValueSql("(sysutcdatetime())");
-            builder.Property(e => e.IdUsuarioModificacion).HasColumnName("ID_USUARIO_MODIFICACION");
-            builder.Property(e => e.FechaModificacion)
+            builder.Property(e => e.Usuario_Modificacion).HasColumnName("ID_USUARIO_MODIFICACION");
+            builder.Property(e => e.Fecha_Modificacion)
                 .HasColumnName("FECHA_MODIFICACION")
                 .HasColumnType("datetime2");
             return builder;
