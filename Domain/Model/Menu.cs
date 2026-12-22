@@ -10,7 +10,7 @@
 
         public string? NombreIcono { get; set; }
 
-        public DateTime? FechaCreacion { get; set; }
+        public DateTime? Fecha_Creacion { get; set; }
         public virtual ICollection<Permiso> Permisos { get; set; } = new List<Permiso>();
     }
 }
