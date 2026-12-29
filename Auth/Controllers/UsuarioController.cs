@@ -1,5 +1,6 @@
 ﻿using Domain.Model;
 using Domain.Model.Dto;
+using Auth.Security;
 using Infrastructure.Repository.InterfacesServices;
 using Infrastructure.Helpers;
 using Microsoft.AspNetCore.Mvc;
@@ -51,7 +52,7 @@ namespace APIRestSistemaVentas.Controllers
 
         // POST: api/usuario/login
         [HttpPost("login")]
-        public async Task<ActionResult<ApiResponse<UsuarioRol>>> IniciarSesion([FromBody] Login login)
+        public async Task<ActionResult<ApiResponse<SesionResponse>>> IniciarSesion([FromBody] Login login)
         {
             var response = await _usuarioService.IniciarSesionAsync(login);
 
@@ -61,7 +62,26 @@ namespace APIRestSistemaVentas.Controllers
             List<Menu> menus = (await _menuService.ObtenerMenusAsync(response.Data!.Id_Usuario)).Data ?? [];
             string tokenGenerado = _token.GenerarToken(response.Data, menus);
 
-            return Ok(new ApiResponse<object> { IsSuccess = true, Message = Mensajes.MESSAGE_TOKEN, Data = new { token = tokenGenerado }} );
+            CookieSesion.Escribir(HttpContext, tokenGenerado);
+
+            return Ok(new ApiResponse<SesionResponse> { IsSuccess = true, Message = Mensajes.MESSAGE_TOKEN, Data = CookieSesion.Datos(tokenGenerado) });
+        }
+
+        // GET: api/usuario/sesion
+        [Authorize]
+        [HttpGet("sesion")]
+        public ActionResult<ApiResponse<SesionResponse>> ObtenerSesion()
+        {
+            return Ok(new ApiResponse<SesionResponse> { IsSuccess = true, Message = Mensajes.MESSAGE_QUERY, Data = CookieSesion.Datos(User.Claims) });
+        }
+
+        // POST: api/usuario/logout
+        [AllowAnonymous]
+        [HttpPost("logout")]
+        public ActionResult<ApiResponse<object>> CerrarSesion()
+        {
+            CookieSesion.Borrar(HttpContext);
+            return Ok(new ApiResponse<object> { IsSuccess = true, Message = "Sesión cerrada." });
         }
 
         // POST: api/usuario
